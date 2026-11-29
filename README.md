@@ -27,12 +27,19 @@ KeyEventLogger/
     LogFileWriter.cs       Kayıtların .txt dosyasına yazılması
 ```
 
+## Nesne Tabanlı Tasarım
+
+- **Model sınıfı:** Her tuş olayı `KeyLogEntry` nesnesi olarak tutulur; dosya satırı biçimine dönüştürme de bu sınıfın sorumluluğundadır.
+- **İş mantığının ayrılması:** Kayıt durumu, istatistik ve filtreleme `KeyEventRecorder` sınıfında; dosyaya yazma `LogFileWriter` sınıfında yapılır. Form yalnızca olayları bu sınıflara iletir.
+- **Olaylar (event):** `KeyEventRecorder`, yeni kayıt ve durum değişikliklerini `EntryAdded`, `RecordingStateChanged` ve `Cleared` olaylarıyla arayüze bildirir.
+- **Yardımcı sınıf:** Tuş kodlarının okunabilir isimlere çevrilmesi statik `KeyNameHelper` sınıfında toplanmıştır.
+
 ## Kurulum ve Çalıştırma
 
 1. .NET 8 SDK veya Visual Studio 2022 (".NET masaüstü geliştirme" iş yükü) kurulu olmalıdır.
 2. Depo klonlanır:
    ```
-   git clone https://github.com/<kullanici-adi>/YMH219-KeyEventLogger.git
+   git clone https://github.com/MehmetFatihSk/YMH219-KeyEventLogger.git
    ```
 3. Visual Studio ile `YMH219-KeyEventLogger.sln` açılır ve `F5` ile çalıştırılır.
 4. Komut satırından çalıştırmak için:

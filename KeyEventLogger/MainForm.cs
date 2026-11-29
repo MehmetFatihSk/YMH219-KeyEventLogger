@@ -57,7 +57,6 @@ public class MainForm : Form
 
         // Arac cubugu butonlari odak almadigi icin klavye olaylari engellenmedi.
         _toolStrip.GripStyle = ToolStripGripStyle.Hidden;
-        _toolStrip.ImageScalingSize = new Size(16, 16);
         _toolStrip.Items.AddRange(new ToolStripItem[]
         {
             _startButton, _stopButton, new ToolStripSeparator(),
